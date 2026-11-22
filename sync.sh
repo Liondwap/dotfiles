@@ -28,12 +28,11 @@ for rel in "${dirs[@]}"; do
   rsync -a --delete "$SRC/$rel/" "$REPO/.config/$rel/"
 done
 
-# systemd/user: только реальные unit-файлы, без .wants-симлинков и симлинков на /usr/lib
-if [ -d "$SRC/systemd/user" ]; then
+# systemd/user: копируем только наши юниты (остальное там — системные симлинки)
+for f in dotfiles-sync.service dotfiles-sync.timer; do
   mkdir -p "$REPO/.config/systemd/user"
-  rsync -a --delete --delete-excluded --no-links --exclude='*.wants/' \
-    "$SRC/systemd/user/" "$REPO/.config/systemd/user/"
-fi
+  [ -f "$SRC/systemd/user/$f" ] && cp -a "$SRC/systemd/user/$f" "$REPO/.config/systemd/user/$f"
+done
 
 for f in "${files[@]}"; do
   [ -e "$SRC/$f" ] && cp -a "$SRC/$f" "$REPO/.config/$f"
