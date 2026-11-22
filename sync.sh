@@ -31,7 +31,7 @@ done
 # systemd/user: только реальные unit-файлы, без .wants-симлинков и симлинков на /usr/lib
 if [ -d "$SRC/systemd/user" ]; then
   mkdir -p "$REPO/.config/systemd/user"
-  rsync -a --delete --no-links --exclude='*.wants/' \
+  rsync -a --delete --delete-excluded --no-links --exclude='*.wants/' \
     "$SRC/systemd/user/" "$REPO/.config/systemd/user/"
 fi
 
