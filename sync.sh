@@ -45,11 +45,21 @@ done
 cd "$REPO"
 git add -A
 
-if git diff --cached --quiet; then
-  echo "dotfiles: изменений нет"
-  exit 0
+# Коммитим, если есть изменения
+if ! git diff --cached --quiet; then
+  git commit -q -m "sync: $(date '+%Y-%m-%d %H:%M:%S')"
 fi
 
-git commit -q -m "sync: $(date '+%Y-%m-%d %H:%M:%S')"
-git push -q origin HEAD
-echo "dotfiles: синхронизировано"
+# Пушим, если есть незапушенные коммиты (в т.ч. оставшиеся от упавшего push)
+if git rev-parse --abbrev-ref '@{u}' >/dev/null 2>&1; then
+  ahead=$(git rev-list --count '@{u}..HEAD')
+else
+  ahead=$(git rev-list --count HEAD)  # upstream не настроен — отправим всё
+fi
+
+if [ "$ahead" -gt 0 ]; then
+  git push -q origin HEAD
+  echo "dotfiles: синхронизировано"
+else
+  echo "dotfiles: изменений нет"
+fi
