@@ -9,7 +9,7 @@ SRC="$HOME/.config"
 # Директории внутри .config, которые зеркалим целиком
 dirs=(
   bspwm btop git hypr kanshi kitty mako nvim picom
-  polybar rofi sxhkd waybar xdg-desktop-portal systemd/user
+  polybar rofi sxhkd waybar xdg-desktop-portal
 )
 # Отдельные файлы в .config
 files=(
@@ -27,6 +27,13 @@ for rel in "${dirs[@]}"; do
   mkdir -p "$REPO/.config/$(dirname "$rel")"
   rsync -a --delete "$SRC/$rel/" "$REPO/.config/$rel/"
 done
+
+# systemd/user: только реальные unit-файлы, без .wants-симлинков и симлинков на /usr/lib
+if [ -d "$SRC/systemd/user" ]; then
+  mkdir -p "$REPO/.config/systemd/user"
+  rsync -a --delete --no-links --exclude='*.wants/' \
+    "$SRC/systemd/user/" "$REPO/.config/systemd/user/"
+fi
 
 for f in "${files[@]}"; do
   [ -e "$SRC/$f" ] && cp -a "$SRC/$f" "$REPO/.config/$f"
