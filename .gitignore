@@ -1,0 +1,25 @@
+# Secrets — never commit
+.config/gh/hosts.yml
+.config/spotdl/config.json
+.config/spotify/
+.config/dconf/
+.config/pulse/
+.pulse-cookie
+.ssh/
+.pki/
+
+# App data / caches
+.config/Happ*
+.config/qBittorrent/
+.config/mozilla/
+.config/Tiktok/
+.config/vesktop/
+.config/obsidian/
+.config/libreoffice/
+.config/libadblock/
+
+# Histories
+.bash_history
+.zsh-history
+.python_history
+.viminfo

@@ -1,0 +1,98 @@
+configuration {
+    modi:                       "drun,run";
+    show-icons:                 true;
+    display-drun:               "󰍉 Apps";
+    display-run:                "󰆍 Run";
+    drun-display-format:        "{name}";
+    font:                       "JetBrainsMono Nerd Font 11";
+}
+
+* {
+    bg-col:      #1e1e2e;
+    bg-col-alt:  #181825;
+    border-col:  #89b4fa;
+    selected-col:#313244;
+    blue:        #89b4fa;
+    fg-col:      #cdd6f4;
+    grey:        #6c7086;
+
+    background-color: transparent;
+    text-color:       @fg-col;
+    margin:           0;
+    padding:          0;
+}
+
+window {
+    width:            550px;
+    background-color: @bg-col;
+    border:           2px solid;
+    border-color:     @border-col;
+    border-radius:    12px;
+    padding:          16px;
+}
+
+mainbox {
+    spacing:          12px;
+    children:         [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-col-alt;
+    border-radius:    8px;
+    padding:          10px 14px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color:       @blue;
+    font:             "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    placeholder:      "Поиск...";
+    placeholder-color:@grey;
+    text-color:       @fg-col;
+}
+
+listview {
+    columns:          1;
+    lines:            7;
+    spacing:          4px;
+    scrollbar:        false;
+}
+
+element {
+    padding:          8px 12px;
+    border-radius:    8px;
+    spacing:          12px;
+    cursor:           pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg-col;
+}
+
+element selected.normal,
+element selected.alternate {
+    background-color: @selected-col;
+    text-color:       @blue;
+}
+
+element-icon {
+    size:             24px;
+    cursor:           inherit;
+}
+
+element-text {
+    vertical-align:   0.5;
+    text-color:       inherit;
+    cursor:           inherit;
+}
+
+
+//@theme "/usr/share/rofi/themes/Monokai.rasi"
+
+@theme "/usr/share/rofi/themes/arthur.rasi"
